@@ -38,6 +38,9 @@ const Store = (() => {
     pad, key, parse, daysIn, get, ensure, pct, month, load, save,
     set onError(f) { onError = f; },
     get theme() { return state.theme; }, set theme(v) { state.theme = v; save(); },
+    get ui() { return state.ui || 1; }, set ui(v) { state.ui = v; save(); },
+    get task() { return state.task || 1; }, set task(v) { state.task = v; save(); },
+    keys() { return Object.keys(state.pages); },
     reset() { state.pages = {}; return save(); }
   };
 })();
