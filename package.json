@@ -1,0 +1,17 @@
+{
+  "name": "daily-notebook",
+  "version": "1.0.0",
+  "description": "A personal daily to-do notebook (web + Android via Capacitor).",
+  "scripts": {
+    "start": "npx serve .",
+    "build:web": "node scripts/build-web.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  },
+  "license": "MIT"
+}

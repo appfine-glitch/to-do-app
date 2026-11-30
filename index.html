@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Notebook</title>
+<meta name="description" content="A personal daily to-do notebook that saves in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="month" id="monthLabel"></div>
+  <div class="tools">
+    <input type="date" id="jump" aria-label="Go to date">
+    <button id="btnMonth" title="Month overview">Month</button>
+    <button id="btnTheme" title="Dark / light mode" aria-label="Toggle theme">◐</button>
+    <details class="menu"><summary aria-label="More">⋯</summary>
+      <div><button id="btnClear">Clear this page</button><button id="btnReset" class="danger">Reset all data</button></div>
+    </details>
+  </div>
+</header>
+
+<main class="book">
+  <article class="page" id="page" aria-live="polite">
+    <div class="head">
+      <div><h1 id="weekday"></h1><p id="fullDate"></p></div>
+      <div class="meta"><span id="created"></span><span id="pageNo"></span></div>
+    </div>
+    <div class="prog"><div class="bar2"><i id="dayBar"></i></div><span id="dayText"></span></div>
+    <ul id="list" class="list"></ul>
+    <form id="addForm" class="add"><input id="newTask" placeholder="Write a task and press Enter" autocomplete="off" maxlength="200"></form>
+    <p class="empty" id="empty">A clean page. Write your first task above.</p>
+    <label class="notes"><span>Notes</span><textarea id="notes" rows="3" placeholder="Anything else for today…"></textarea></label>
+  </article>
+</main>
+
+<nav class="nav">
+  <button id="prev" aria-label="Previous page">‹ Previous</button>
+  <button id="today" class="today">Today</button>
+  <button id="next" aria-label="Next page">Next ›</button>
+</nav>
+
+<dialog id="dlgMonth"><div class="dlg">
+  <div class="mhead"><button id="mPrev" aria-label="Previous month">‹</button><h2 id="mTitle"></h2><button id="mNext" aria-label="Next month">›</button></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="cal" id="cal"></div>
+  <p class="cap">Daily completion</p><div class="chart" id="chart"></div>
+  <form method="dialog"><button class="ghost">Close</button></form>
+</div></dialog>
+
+<dialog id="dlgConfirm"><form method="dialog" class="dlg">
+  <h2 id="cTitle"></h2><p id="cMsg"></p>
+  <div class="row"><button value="no" class="ghost">Cancel</button><button value="yes" id="cOk" class="danger">Delete</button></div>
+</form></dialog>
+
+<div id="toast" role="status"></div>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
