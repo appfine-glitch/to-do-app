@@ -47,6 +47,7 @@
     tx.onblur = () => { const v = tx.textContent.trim(); if (!v) { tx.textContent = t.text; toast('A task cannot be empty.'); return; } if (v !== t.text) { t.text = v; S.save(); } };
     box.append(tx);
     if (t.done && t.doneAt) box.append(E('small', '', 'Done ' + fmt(t.doneAt)));
+    if (t.from && !t.done) box.append(E('small', '', 'Carried from ' + S.parse(t.from).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })));
     const pr = E('button', 'pr ' + (t.prio || 'none'), t.prio || 'priority'); pr.title = 'Change priority';
     pr.onclick = () => { const o = ['', 'low', 'medium', 'high']; t.prio = o[(o.indexOf(t.prio || '') + 1) % 4]; S.save(); render(); };
     const st = E('button', 'ico star', t.star ? '★' : '☆'); st.title = 'Mark important'; st.onclick = () => { t.star = !t.star; S.save(); render(); };
@@ -117,5 +118,40 @@
     closeMenu();
     if (await ask('Reset the whole notebook?', 'Every page, task, note and timestamp will be permanently deleted. This cannot be undone.', 'Delete everything')) { if (S.reset()) { render(); toast('Notebook reset.'); } }
   };
+
+  /* Carry forward unfinished tasks to today */
+  function carryForward() {
+    const today = todayKey();
+    let n = 0, dest = null;
+    for (const k of S.keys().filter(k => k < today).sort()) {
+      const p = S.get(k), pending = p.tasks.filter(t => !t.done);
+      if (!pending.length) continue;
+      dest = dest || S.ensure(today);
+      pending.forEach(t => { t.from = t.from || k; dest.tasks.push(t); });
+      p.tasks = p.tasks.filter(t => t.done);
+      n += pending.length;
+    }
+    if (n) {
+      if (!dest.createdAt) dest.createdAt = Date.now();
+      S.save();
+      toast(`${n} unfinished task(s) carried forward to today`);
+    }
+  }
+
+  /* Text size controls */
+  function applySizes() {
+    const r = document.documentElement.style;
+    r.setProperty('--ui', S.ui);
+    r.setProperty('--task', S.task);
+  }
+  const step = (key, d, min, max) => { S[key] = Math.min(max, Math.max(min, Math.round((S[key] + d) * 100) / 100)); applySizes(); };
+  $('#uiMinus').onclick = () => step('ui', -0.1, 0.8, 1.4);
+  $('#uiPlus').onclick = () => step('ui', 0.1, 0.8, 1.4);
+  $('#tkMinus').onclick = () => step('task', -0.1, 0.7, 1.6);
+  $('#tkPlus').onclick = () => step('task', 0.1, 0.7, 1.6);
+
+  applySizes();
+  carryForward();
   render();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { carryForward(); render(); } });
 })();
